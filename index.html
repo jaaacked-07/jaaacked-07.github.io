@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Início</title>
+<meta name="theme-color" content="#F5F4F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Início">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F5F4F1;--surface:#FFFFFF;--line:#E6E3DD;--text:#1C1B20;--muted:#6B6873;--faint:#A19DA8;
+  --agenda:#7A2E3B;--roxo:#6B2BD6;--danger:#A23B3B;
+  --shadow:0 1px 2px rgba(24,20,30,.04),0 8px 28px rgba(24,20,30,.06);
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mao:'Satisfy',cursive;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;max-width:440px;margin:0 auto;padding:calc(var(--sat) + 32px) 20px calc(var(--sab) + 28px)}
+.marks{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px}
+.marks img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
+h1{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.01em;text-align:center;line-height:1.15}
+.lead{color:var(--muted);text-align:center;font-size:14px;margin:8px 0 28px}
+.f{display:block;margin-bottom:14px}
+.f span{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.in{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 14px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.in:focus{border-color:var(--text)}
+.err{color:var(--danger);font-size:13.5px;margin:-2px 0 12px;text-align:center}
+.btn{width:100%;height:48px;border-radius:10px;background:var(--text);color:#fff;font-weight:600;font-size:15px;margin-top:6px}
+.btn:disabled{opacity:.6}
+.note{color:var(--faint);font-size:12.5px;text-align:center;margin-top:18px;line-height:1.5}
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);transition:transform .12s,border-color .15s}
+.card:hover{border-color:#D3CFC7}
+.card:active{transform:scale(.985)}
+.card img{width:58px;height:58px;border-radius:14px;flex:none}
+.card .g{flex:1;min-width:0}
+.card .nm{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2}
+.card .nm.pl{font-family:var(--mao);font-weight:400;font-size:27px;color:var(--roxo);line-height:1.1}
+.card .ln{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.card .ln b{color:var(--text);font-weight:500}
+.card .ln span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ar{width:20px;height:20px;stroke:var(--faint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.foot{display:flex;justify-content:center;gap:18px;margin-top:30px}
+.foot button,.foot a{font-size:13px;color:var(--muted);text-decoration:none}
+.foot button:hover,.foot a:hover{color:var(--text)}
+.mini{display:block;margin:14px auto 0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.load{text-align:center;color:var(--faint);font-size:14px}
+.sk{display:block;height:11px;border-radius:6px;background:#EEECE7;margin-top:7px;width:70%}
+.sk+.sk{width:45%}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><div class="load">Carregando…</div></main>
+<script type="module">
+/* Página inicial: login com a conta do Plantonista e escolha do app.
+   Os dois apps continuam nos links de sempre; esta página só leva até eles. */
+const PL_CFG = {
+  apiKey: "AIzaSyArHABRbjIZi4XfnXoz94JMLbn6wP5SaSQ",
+  authDomain: "plantonista-87e46.firebaseapp.com",
+  projectId: "plantonista-87e46",
+  storageBucket: "plantonista-87e46.firebasestorage.app",
+  messagingSenderId: "584723414839",
+  appId: "1:584723414839:web:eba7a0bac2e1c2d7e3e4b2"
+};
+const AG = { apiKey:"AIzaSyDoiKo-h2ovNdOTOZvuFKMdYwspCxjBhQY", projectId:"jaaacked-agenda", user:"jaaacked" };
+const URL_AGENDA = '/jaaacked.agenda/', URL_PL = '/plantonista/';
+const FBV = '10.14.1', DOMINIO = '@plantonista.app';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const diff = (a, b) => Math.round((parse(a) - parse(b)) / 864e5);
+const ddmm = s => `${s.slice(8,10)}/${s.slice(5,7)}`;
+const SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+const ls = { get:k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set:(k,v) => { try { localStorage.setItem(k,v); } catch(e){} }, del:k => { try { localStorage.removeItem(k); } catch(e){} } };
+const normUser = v => String(v || '').trim().toLowerCase();
+const userEmail = u => (/^[a-z0-9._-]+$/.test(u) && !u.startsWith('xx--') ? u : 'xx--' + [...new TextEncoder().encode(u)].map(b => b.toString(16).padStart(2,'0')).join('')) + DOMINIO;
+const ARROW = '<svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+
+let FB = null;
+async function loadFB(){
+  const [appM, authM, fsM] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-auth.js`),
+    import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-firestore.js`)
+  ]);
+  // mesmo nome e configuração do Plantonista: o login feito aqui vale dentro do Plantonista e da Agenda
+  const app = appM.initializeApp(PL_CFG);
+  let db; try { db = fsM.initializeFirestore(app, { localCache: fsM.memoryLocalCache() }); } catch(e){ db = fsM.getFirestore(app); }
+  const auth = authM.getAuth(app);
+  try { await authM.setPersistence(auth, authM.indexedDBLocalPersistence); } catch(e){}
+  FB = { app, db, auth, au:authM, fs:fsM };
+}
+
+/* ---------- Login ---------- */
+function telaLogin(erro = '', u = ''){
+  $('#app').innerHTML = `<form id="f" autocomplete="on">
+    <div class="marks"><img src="${URL_AGENDA}icon-192.png" alt=""><img src="${URL_PL}icon-192.png" alt=""></div>
+    <h1>Entrar</h1>
+    <p class="lead">Use o mesmo usuário e senha do Plantonista.</p>
+    <label class="f"><span>Usuário</span><input class="in" name="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required value="${esc(u)}"></label>
+    <label class="f"><span>Senha</span><input class="in" type="password" name="s" autocomplete="current-password" required minlength="6"></label>
+    ${erro ? `<div class="err">${esc(erro)}</div>` : ''}
+    <button class="btn" type="submit">Entrar</button>
+    <p class="note">Ainda não tem conta? Crie pelo <a href="${URL_PL}" style="color:inherit">Plantonista</a>.</p>
+  </form>`;
+  $('#f').onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, u = normUser(f.u.value), btn = f.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Entrando…';
+    try { await FB.au.signInWithEmailAndPassword(FB.auth, userEmail(u), f.s.value); }
+    catch (err) {
+      const c = err.code || '';
+      telaLogin(c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found') ? 'Usuário ou senha incorretos.'
+        : c.includes('too-many-requests') ? 'Muitas tentativas. Espere alguns minutos.'
+        : c.includes('network') ? 'Sem conexão com a internet.' : 'Não foi possível entrar (' + c + ').', f.u.value);
+    }
+  };
+}
+
+/* ---------- Escolha do app ---------- */
+let perfil = {}, temAgenda = false;
+function abrir(url){ location.href = url; }
+function telaEscolha(user){
+  const nome = perfil.nome || perfil.username || '';
+  $('#app').innerHTML = `
+    <h1>${nome ? 'Olá, ' + esc(cap(nome)) : 'Olá'}</h1>
+    <p class="lead">${cap(longDate(new Date()))}</p>
+    <div class="cards">
+      ${temAgenda ? `<button class="card" data-go="agenda"><img src="${URL_AGENDA}icon-192.png" alt=""><div class="g"><div class="nm">Agenda</div><div class="ln" id="sumA"><i class="sk"></i><i class="sk"></i></div></div>${ARROW}</button>` : ''}
+      <button class="card" data-go="pl"><img src="${URL_PL}icon-192.png" alt=""><div class="g"><div class="nm pl">Plantonista</div><div class="ln" id="sumP"><i class="sk"></i><i class="sk"></i></div></div>${ARROW}</button>
+    </div>
+    ${temAgenda ? '' : `<div id="liga"><button class="mini" id="ligaAg">Conectar minha Agenda</button></div>`}
+    <div class="foot"><button id="sair">Sair da conta</button></div>`;
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => abrir(b.dataset.go === 'agenda' ? URL_AGENDA : URL_PL));
+  $('#sair').onclick = async () => { await FB.au.signOut(FB.auth); };
+  const lg = $('#ligaAg');
+  if (lg) lg.onclick = () => {
+    $('#liga').innerHTML = `<form id="fl" style="margin-top:18px"><label class="f"><span>Usuário da Agenda</span><input class="in" name="a" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><div class="err hidden" id="flErr"></div><button class="btn" type="submit">Conectar</button></form>`;
+    $('#fl').a.focus();
+    $('#fl').onsubmit = async e => {
+      e.preventDefault();
+      if (normUser(e.target.a.value) !== AG.user) { const er = $('#flErr'); er.textContent = 'Usuário da Agenda não encontrado.'; er.classList.remove('hidden'); return; }
+      await ligarAgenda(user.uid); telaEscolha(user);
+    };
+  };
+  resumos(user);
+}
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEMF = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const longDate = d => `${SEMF[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`;
+
+async function ligarAgenda(uid){
+  try { await FB.fs.setDoc(FB.fs.doc(FB.db, 'users', uid), { agenda: AG.user }, { merge: true }); } catch(e){}
+  ls.set('agenda.user', JSON.stringify(AG.user)); ls.set('hub.on', '1'); temAgenda = true;
+}
+
+/* ---------- Resumos do dia ---------- */
+function linhas(arr){ return arr.filter(Boolean).map(x => `<span>${x}</span>`).join(''); }
+async function resumos(user){
+  resumoPl(user.uid).catch(() => { const el = $('#sumP'); if (el) el.innerHTML = linhas(['Seus plantões e pagamentos']); });
+  if (temAgenda) resumoAgenda().catch(() => { const el = $('#sumA'); if (el) el.innerHTML = linhas(['Compromissos e prazos']); });
+}
+async function resumoPl(uid){
+  const t = iso(new Date()), col = c => FB.fs.collection(FB.db, 'users', uid, c);
+  const [ps, ls_, ms] = await Promise.all([
+    FB.fs.getDocs(FB.fs.query(col('plantoes'), FB.fs.where('data', '>=', t), FB.fs.limit(40))),
+    FB.fs.getDocs(col('locais')), FB.fs.getDocs(col('modelos'))
+  ]);
+  const locais = {}, mods = {}; ls_.forEach(d => locais[d.id] = d.data()); ms.forEach(d => mods[d.id] = d.data());
+  const lista = ps.docs.map(d => d.data()).filter(p => !p.sal && p.data).sort((a,b) => a.data.localeCompare(b.data) || (a.inicio||'').localeCompare(b.inicio||''));
+  const el = $('#sumP'); if (!el) return;
+  if (!lista.length) { el.innerHTML = linhas(['Nenhum plantão marcado']); return; }
+  const p = lista[0], l = locais[p.localId] || {}, tg = p.tag != null ? p.tag : ((mods[p.modeloId] || {}).tag || '');
+  const dn = diff(p.data, t), quando = dn === 0 ? 'Hoje' : dn === 1 ? 'Amanhã' : `${cap(SEM[parse(p.data).getDay()])} ${ddmm(p.data)}`;
+  const h = s => s ? (s.endsWith(':00') ? String(+s.slice(0,2)) + 'h' : s.replace(':','h')) : '';
+  const semana = lista.filter(x => diff(x.data, t) < 7).length;
+  el.innerHTML = linhas([`<b>Próximo: ${quando}, ${h(p.inicio)}–${h(p.fim)}</b>`, `${esc(l.nome || 'Plantão')}${tg ? ' · ' + esc(tg) : ''}`, semana > 1 ? `${semana} plantões nos próximos 7 dias` : '']);
+}
+/* repetições: mesma regra da Agenda */
+function repDays(it){ const r = it.repeat || {}; return r.days && r.days.length ? r.days : [parse(it.date).getDay()]; }
+function repMatches(it, d, ds){
+  const r = it.repeat, a = parse(it.date);
+  switch (r.freq){
+    case 'daily': return true;
+    case 'weekdays': return d.getDay() >= 1 && d.getDay() <= 5;
+    case 'weekly': return repDays(it).includes(d.getDay());
+    case 'biweekly': { if (!repDays(it).includes(d.getDay())) return false; const w0 = addDays(a, -a.getDay()); return Math.floor(diff(ds, iso(w0)) / 7) % 2 === 0; }
+    case 'monthly': return d.getDate() === a.getDate();
+    case 'yearly': return d.getDate() === a.getDate() && d.getMonth() === a.getMonth();
+  }
+  return false;
+}
+function contaAgenda(items){
+  const t = iso(new Date()), d = new Date(); let hoje = 0, feitos = 0; const prazos = [];
+  Object.values(items).forEach(it => {
+    if (!it || !it.date) return;
+    if (it.repeat && it.repeat.freq) {
+      if (t >= it.date && (!it.repeat.until || t <= it.repeat.until) && !(it.exDates || []).includes(t) && repMatches(it, d, t)) { hoje++; if ((it.doneDates || {})[t]) feitos++; }
+      return;
+    }
+    if (it.date === t || it.start === t) { hoje++; if (it.done) feitos++; }
+    if (it.type === 'prazo' && !it.done && it.date >= t) prazos.push(it);
+  });
+  prazos.sort((a,b) => a.date.localeCompare(b.date));
+  const pend = hoje - feitos;
+  const l1 = hoje ? `<b>Hoje: ${hoje} compromisso${hoje > 1 ? 's' : ''}</b>${feitos ? ` (${pend ? pend + ' pendente' + (pend > 1 ? 's' : '') : 'tudo feito'})` : ''}` : '<b>Nada marcado para hoje</b>';
+  const p = prazos[0];
+  const l2 = p ? `Próximo prazo: ${esc(p.short || p.title)} · ${diff(p.date, t) === 0 ? 'hoje' : ddmm(p.date)}` : '';
+  return linhas([l1, l2]);
+}
+async function resumoAgenda(){
+  const el = () => $('#sumA');
+  try { const c = JSON.parse(ls.get('agenda.items') || 'null'); if (c && el()) el().innerHTML = contaAgenda(c); } catch(e){}
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${AG.projectId}/databases/(default)/documents/users/${AG.user}/items?pageSize=500&key=${AG.apiKey}`);
+  if (!r.ok) throw new Error('agenda');
+  const j = await r.json(), val = v => { const k = Object.keys(v)[0], x = v[k]; return k === 'integerValue' ? +x : k === 'mapValue' ? Object.fromEntries(Object.entries(x.fields || {}).map(([a,b]) => [a, val(b)])) : k === 'arrayValue' ? (x.values || []).map(val) : k === 'nullValue' ? null : x; };
+  const items = {}; (j.documents || []).forEach(d => { const o = Object.fromEntries(Object.entries(d.fields || {}).map(([a,b]) => [a, val(b)])); items[o.id || d.name.split('/').pop()] = o; });
+  if (el()) el().innerHTML = contaAgenda(items);
+}
+
+/* ---------- Início ---------- */
+(async function iniciar(){
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { updateViaCache:'none' }).then(r => r.update().catch(() => {})).catch(() => {});
+  try { await loadFB(); }
+  catch(e){ $('#app').innerHTML = `<div class="load">Não foi possível carregar. Confira a internet.<br><button class="mini" onclick="location.reload()">Tentar de novo</button></div>`; return; }
+  FB.au.onAuthStateChanged(FB.auth, async u => {
+    if (!u) { ls.del('hub.on'); return telaLogin(); }
+    try { const d = await FB.fs.getDoc(FB.fs.doc(FB.db, 'users', u.uid)); perfil = d.exists() ? d.data() : {}; } catch(e){ perfil = {}; }
+    try { const c = await FB.fs.getDoc(FB.fs.doc(FB.db, 'users', u.uid, 'meta', 'config')); if (c.exists() && c.data().nome) perfil.nome = c.data().nome; } catch(e){}
+    temAgenda = !!perfil.agenda;
+    // este aparelho já usa a Agenda: liga as duas contas automaticamente
+    if (!temAgenda && JSON.parse(ls.get('agenda.user') || 'null') === AG.user) await ligarAgenda(u.uid);
+    if (temAgenda) { ls.set('hub.on', '1'); ls.set('agenda.user', JSON.stringify(AG.user)); }
+    else ls.del('hub.on');
+    telaEscolha(u);
+  });
+})();
+</script>
+</body>
+</html>
