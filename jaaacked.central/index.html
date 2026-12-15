@@ -247,7 +247,8 @@ async function resumoAgenda(){
     try { const c = await FB.fs.getDoc(FB.fs.doc(FB.db, 'users', u.uid, 'meta', 'config')); if (c.exists() && c.data().nome) perfil.nome = c.data().nome; } catch(e){}
     temAgenda = !!perfil.agenda;
     // este aparelho já usa a Agenda: liga as duas contas automaticamente
-    if (!temAgenda && JSON.parse(ls.get('agenda.user') || 'null') === AG.user) await ligarAgenda(u.uid);
+    let localAg = null; try { localAg = JSON.parse(ls.get('agenda.user') || 'null'); } catch(e){}
+    if (!temAgenda && localAg === AG.user) await ligarAgenda(u.uid);
     if (temAgenda) { ls.set('hub.on', '1'); ls.set('agenda.user', JSON.stringify(AG.user)); }
     else ls.del('hub.on');
     telaEscolha(u);
